@@ -1,0 +1,28 @@
+:global BotID 8780432687:AAFwJQ6D6Xiiu363txskRgQYqdgZmnAwsr0;
+:global ChatID -5315477391;
+:global thisbox [/system/identity/get name];
+# :global ip [/ip/address/get number=2 address];
+# atau 
+# :global ip [/ip/address/get [find interface=athira.net] address];
+# :set ip [:pick $ip 0 [:find $ip "/"]];
+:global ip "athira.net:9193";
+
+:global GlobalConfig true;
+:log warning "GlobalConfig Running";
+
+
+:global urlEncode do={
+  :local output ""
+  :local input [:toarray $1]
+  :if ([:len $input] > 0) do={
+    :local input1 [:tostr [:pick $input 0]]
+    :local conversion {" "="%20";"!"="%21";"#"="%23";"$"="%24";"%"="%25";"&"="%26";"'"="%27";"("="%28";")"="%29";"*"="%2A";"+"="%2B";","="%2C";"/"="%2F";":"="%3A";";"="%3B";"<"="%3C";"="="%3D";">"="%3E";"?"="%3F";"@"="%40";"["="%5B";"]"="%5D";"{"="%7B";"}"="%7D"}
+    :for i from=0 to=([:len $input1] - 1) do={ 
+      :local char [:pick $input1 $i]
+      :if ([:typeof ($conversion->[:tostr $char])]!="nothing") do={:set $char ($conversion->[:tostr $char]);}
+      :set output ($output . $char)
+    }
+    :set output [:tostr $output]
+  }
+  :return $output
+}   
