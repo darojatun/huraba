@@ -1,0 +1,19 @@
+/ip hotspot user profile
+add name=Trial rate-limit=3M/3M
+add name=Family rate-limit=3M/3M
+add name=Agen rate-limit=3M/3M
+add name=Guest rate-limit=1M/1M shared-users=5
+  
+/ip hotspot profile
+add dns-name=wifi.jatrix.my.id hotspot-address=192.168.176.10 login-by=cookie,http-chap,http-pap,trial,mac-cookie name=hsprof1 trial-uptime-limit=3m trial-user-profile=Trial use-radius=yes
+  
+/ip hotspot user
+add name=AAAAdmin
+add name=user1 profile=Family
+add name=Hnjnr profile=Guest
+  
+/ip hotspot
+add address-pool=HotSpot disabled=no interface=HotSpot name=hotspot1 profile=hsprof1
+  
+/ip hotspot ip-binding
+add address=192.168.18.253 comment=OLT type=bypassed
