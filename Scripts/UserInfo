@@ -1,0 +1,14 @@
+:global GlobalConfig;
+:if ($GlobalConfig != true) do={ /system/script/run GlobalConfig;};
+:global BotID;
+:global ChatID;
+:global thisbox;
+:local voltage [/system/health/get number=0 value];
+:local volt ($voltage . "V");
+:local temperature [/system/health/get number=1 value];
+:local temp ($temperature . "%E2%84%83");
+
+:local totalUser [/ip/hotspot/active/print count-only];
+:local totalPPP [/ppp/active/print count-only];
+
+/tool fetch url="https://api.telegram.org/bot$BotID/sendMessage?chat_id=$ChatID&parse_mode=Markdown&text=*$thisbox*%20|%20%C2%BB%20*$totalUser*%20%C2%AB%20|%20%C2%BB%20*$totalPPP*%20%C2%AB%20|%20$temp%20|%20$volt" keep-result=no;
