@@ -1,1 +1,20 @@
-User Ma
+/user-manager router
+add address=192.168.16.18 name=Huraba
+
+/user-manager profile
+add name=1Jam name-for-users=1Jam price=1000 starts-when=first-auth validity=6h
+add name=3Jam name-for-users=2Jam price=2000 starts-when=first-auth validity=12h
+add name=5Jam name-for-users=5Jam price=3000 starts-when=first-auth validity=1d
+
+/user-manager profile-limitation
+add limitation=1jam profile=1Jam
+add limitation=3Jam profile=3Jam
+add limitation=5Jam profile=5Jam
+
+/user-manager limitation
+add name=1jam rate-limit-burst-rx=5000000B rate-limit-burst-threshold-rx=2000000B rate-limit-burst-threshold-tx=2000000B rate-limit-burst-time-rx=5s rate-limit-burst-time-tx=5s rate-limit-burst-tx=5000000B \
+    rate-limit-min-rx=1000000B rate-limit-min-tx=1000000B rate-limit-rx=3000000B rate-limit-tx=3000000B uptime-limit=1h
+add name=3Jam rate-limit-burst-rx=5000000B rate-limit-burst-threshold-rx=2000000B rate-limit-burst-threshold-tx=2000000B rate-limit-burst-time-rx=5s rate-limit-burst-time-tx=5s rate-limit-burst-tx=5000000B \
+    rate-limit-min-rx=1000000B rate-limit-min-tx=1000000B rate-limit-priority=1 rate-limit-rx=3000000B rate-limit-tx=3000000B uptime-limit=3h
+add name=5Jam rate-limit-burst-rx=5000000B rate-limit-burst-threshold-rx=2000000B rate-limit-burst-threshold-tx=2000000B rate-limit-burst-time-rx=5s rate-limit-burst-time-tx=5s rate-limit-burst-tx=5000000B \
+    rate-limit-min-rx=1000000B rate-limit-min-tx=1000000B rate-limit-priority=2 rate-limit-rx=3000000B rate-limit-tx=3000000B uptime-limit=5h
