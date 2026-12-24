@@ -1,0 +1,10 @@
+:global GlobalConfig;
+:if ($GlobalConfig != true) do={ /system/script/run GlobalConfig;};
+
+:local nama $user;
+:local ips [/ppp/active/get [find name=$nama] address];
+:local caller [/ppp/active/get [find name=$nama] caller-id];
+
+/tool fetch url="https://api.telegram.org/bot$BotID/sendMessage?chat_id=$ChatID&parse_mode=Markdown&text=*$thisbox*%20|%20PPPoE%20LOGIN%20\E2\9C\85User:%20$nama%0AIP%20Client:%20$ips%0ACaller%20ID:%20$caller"] keep-result=no;
+
+
