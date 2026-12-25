@@ -1,8 +1,6 @@
 :global GlobalConfig;
 :if ($GlobalConfig != true) do={ /system/script/run GlobalConfig;};
 
-:local nama $user;
+:local lastdisc [/ppp secret get [find name=$user] last-disconnect-reason];
 
-/tool fetch url="https://api.telegram.org/bot$BotID/sendMessage?chat_id=$ChatID&parse_mode=Markdown&text=*$thisbox*%20|%20PPPoE%20LOGOUT%20\E2\9D\8CUser:%20$nama" keep-result=no;
-
-
+/tool fetch url="https://api.telegram.org/bot$BotID/sendmessage\?chat_id=$ChatID&parse_mode=Markdown&text=*$thisbox*%20\E2\9D\8C%20$user%0ALast%20Disconnect%20Reason:%20$lastdisc%20%0A" keep-result=no;
