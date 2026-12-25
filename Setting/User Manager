@@ -1,3 +1,9 @@
+/user-manager
+set enabled=yes use-profiles=yes
+
+/user-manager advanced
+set web-private-username=admin
+
 /user-manager router
 add address=192.168.16.18 name=Huraba
 
