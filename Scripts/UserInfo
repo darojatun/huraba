@@ -1,8 +1,6 @@
 :global GlobalConfig;
 :if ($GlobalConfig != true) do={ /system/script/run GlobalConfig;};
-:global BotID;
-:global ChatID;
-:global thisbox;
+
 :local voltage [/system/health/get number=0 value];
 :local volt ($voltage . "V");
 :local temperature [/system/health/get number=1 value];
